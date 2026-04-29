@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방병권 | 휴먼데이터랩 CEO · HR 데이터 전문가</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0d1b2a;
+      --navy-mid:  #1e3a5f;
+      --accent:    #2e6da4;
+      --accent-lt: #4a8bc4;
+      --text:      #1a1a2e;
+      --text-sub:  #4a5568;
+      --bg:        #f7f9fc;
+      --white:     #ffffff;
+      --border:    #dde5ef;
+      --tag-bg:    #eef4fb;
+      --tag-text:  #1e3a5f;
+      --green:     #2d6a4f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 76px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3.5vw, 28px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 40px;
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between; height: 56px;
+    }
+    .nav-logo { font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; color: rgba(255,255,255,0.55);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* ══ HERO ══ */
+    #hero {
+      background: var(--navy); color: #fff;
+      padding: 80px 0 76px; border-top: none;
+    }
+    .hero-inner { display: flex; align-items: flex-start; gap: 52px; }
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.18);
+      overflow: hidden;
+      background: var(--navy-mid);
+    }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-text { flex: 1; }
+    .hero-name {
+      font-size: 12px; letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.45); margin-bottom: 14px;
+    }
+    .hero-headline {
+      font-size: clamp(30px, 5.5vw, 48px);
+      font-weight: 900; line-height: 1.15;
+      letter-spacing: -0.04em; margin-bottom: 22px;
+    }
+    .hero-headline em { color: #7ec8e3; font-style: normal; }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,0.62);
+      max-width: 500px; line-height: 1.85;
+    }
+    .hero-stats {
+      display: flex; gap: 32px; flex-wrap: wrap;
+      margin-top: 32px; padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-num {
+      font-size: 28px; font-weight: 900;
+      letter-spacing: -0.05em; color: #fff;
+    }
+    .stat-label {
+      font-size: 12px; color: rgba(255,255,255,0.45);
+      letter-spacing: 0.04em; margin-top: 1px;
+    }
+
+    /* ══ IDENTITY ══ */
+    #identity { background: var(--white); }
+    .identity-body {
+      font-size: 17px; line-height: 1.95;
+      color: var(--text); max-width: 680px;
+      border-left: 3px solid var(--accent);
+      padding-left: 26px;
+    }
+    .identity-body strong { color: var(--navy); }
+
+    /* ══ TIMELINE ══ */
+    #timeline { background: var(--bg); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 9px; top: 10px; bottom: 10px;
+      width: 2px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 48px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -32px; top: 7px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .tl-period {
+      font-size: 12px; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.07em; margin-bottom: 6px;
+    }
+    .tl-phase {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--tag-bg); color: var(--accent);
+      padding: 3px 11px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .tl-title {
+      font-size: 18px; font-weight: 800; color: var(--navy);
+      margin-bottom: 8px; letter-spacing: -0.02em;
+    }
+    .tl-desc { font-size: 15px; color: var(--text-sub); line-height: 1.85; }
+    .tl-bullets {
+      margin-top: 10px; padding-left: 18px;
+      font-size: 14px; color: var(--text-sub); line-height: 1.9;
+    }
+    .tl-bullets li { margin-bottom: 2px; }
+
+    /* ══ SKILLS ══ */
+    #skills { background: var(--white); }
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .skill-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 22px;
+    }
+    .skill-card-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .skill-card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--tag-bg); color: var(--tag-text);
+      border: 1px solid #c3d8f0; font-size: 13px;
+      font-weight: 500; padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* ══ EDUCATION ══ */
+    #education { background: var(--bg); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .edu-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 22px 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .edu-badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--navy-mid); color: #fff;
+      padding: 4px 10px; border-radius: 4px; margin-top: 2px;
+    }
+    .edu-school { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .edu-major { font-size: 13px; color: var(--text-sub); }
+    .cert-list {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .cert-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 18px;
+      font-size: 13px; font-weight: 600; color: var(--navy);
+    }
+
+    /* ══ PUBLICATIONS ══ */
+    #publications { background: var(--white); }
+    .pub-list { display: flex; flex-direction: column; gap: 16px; }
+    .pub-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px 28px;
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .pub-badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 4px; margin-top: 2px;
+    }
+    .pub-badge.paper { background: var(--green); }
+    .pub-title {
+      font-size: 16px; font-weight: 700; color: var(--navy);
+      margin-bottom: 5px; line-height: 1.5;
+    }
+    .pub-meta { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+
+    /* ══ CONTACT ══ */
+    #contact {
+      background: var(--navy); color: #fff; border-top: none;
+    }
+    #contact .eyebrow { color: rgba(255,255,255,0.4); }
+    #contact .section-title { color: #fff; }
+    .contact-lead {
+      font-size: 15px; color: rgba(255,255,255,0.62);
+      max-width: 460px; margin-bottom: 36px; line-height: 1.85;
+    }
+    .contact-info {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 32px;
+    }
+    .contact-info-item {
+      font-size: 15px; color: rgba(255,255,255,0.75);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .contact-info-item span { color: rgba(255,255,255,0.4); font-size: 13px; width: 48px; }
+    .contact-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      letter-spacing: 0.01em; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.82; }
+    .btn-primary { background: var(--accent-lt); color: #fff; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 28px 0; text-align: center;
+      font-size: 13px; color: rgba(255,255,255,0.28);
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+      .nav-links { display: none; }
+      .hero-inner { flex-direction: column; gap: 28px; }
+      .hero-avatar { width: 88px; height: 88px; }
+      .hero-stats { gap: 20px; }
+      .pub-item { flex-direction: column; gap: 10px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">방병권</a>
+      <ul class="nav-links">
+        <li><a href="#identity">소개</a></li>
+        <li><a href="#timeline">경력</a></li>
+        <li><a href="#skills">역량</a></li>
+        <li><a href="#education">학력·자격</a></li>
+        <li><a href="#publications">저서·논문</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-avatar">
+        <img src="https://bizdata01.github.io/profile.jpg" alt="방병권 프로필 사진">
+      </div>
+      <div class="hero-text">
+        <p class="hero-name">BANG BYEONG-KWON · 휴먼데이터랩 CEO · 경영학 박사</p>
+        <h1 class="hero-headline">
+          데이터로<br>
+          <em>결정 구조를</em><br>
+          설계한다
+        </h1>
+        <p class="hero-sub">
+          포스코에너지·SK하이닉스에서 쌓은 34년의 HR 현장 경험을
+          빅데이터·AI 분석과 연결해, 조직의 의사결정 구조를 설계하는
+          컨설턴트입니다.
+        </p>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">34년</div>
+            <div class="stat-label">HR 경력</div>
+          </div>
+          <div>
+            <div class="stat-num">50+</div>
+            <div class="stat-label">강의 실적</div>
+          </div>
+          <div>
+            <div class="stat-num">박사</div>
+            <div class="stat-label">경영학 MIS 전공</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Identity ── -->
+<section id="identity">
+  <div class="container">
+    <p class="eyebrow">Who I Am</p>
+    <h2 class="section-title">어떤 문제를 다루는가</h2>
+    <p class="identity-body">
+      저는 <strong>HR 데이터를 의사결정 구조로 전환하는 사람</strong>입니다.<br><br>
+      '보상 제도가 구성원의 동기를 실제로 설명하는가',
+      '성과관리 시스템이 평가자의 편향을 줄이는가',
+      '이직률 데이터는 조직의 어떤 구조적 문제를 가리키는가'—<br>
+      이런 질문에 직감이 아닌 <strong>구조적 분석</strong>으로 답해왔습니다.<br><br>
+      포스코에너지·SK하이닉스에서의 28년 실무,
+      연세대·경희대에서의 학문적 정제,
+      그리고 휴먼데이터랩에서의 AI·데이터 전환까지—
+      세 단계는 하나의 방향을 가리킵니다:
+      <strong>데이터가 조직 결정의 근거가 되어야 한다.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ── Career Timeline ── -->
+<section id="timeline">
+  <div class="container">
+    <p class="eyebrow">Career</p>
+    <h2 class="section-title">34년의 경력 흐름</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">1989.11 – 2017.12 · 약 28년</p>
+        <span class="tl-phase">기업 실무</span>
+        <h3 class="tl-title">포스코에너지 · SK하이닉스 자회사 — 인사·구매 총괄</h3>
+        <p class="tl-desc">
+          대기업 인사팀에서 제도 설계부터 시스템 구축까지 전 영역을 담당했습니다.
+          수천 명 규모의 조직에서 '데이터 없는 의사결정'이 누적하는 구조적 오류를
+          직접 목격하고 해결했습니다.
+        </p>
+        <ul class="tl-bullets">
+          <li>포스코에너지 인사/구매팀장 — 통합 ERP 구축, IMF 위기경영 극복 혁신</li>
+          <li>SK하이닉스 자회사 대표/인사팀장 — Oracle 기반 전사 성과관리 시스템 구축</li>
+          <li>마일리지형 평가·보상 제도 설계, 메뉴추천시스템 도입으로 잔반 1/3 절감</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2012 – 2022 · 학술·저술 병행</p>
+        <span class="tl-phase">학술 · 저술</span>
+        <h3 class="tl-title">연세대 경영학 석사 → 저서 출간 → 경희대 경영학 박사</h3>
+        <p class="tl-desc">
+          현장 경험을 이론으로 정제하는 시기였습니다.
+          연세대 경영학 석사(2012)로 분석 방법론을 다지고,
+          『빅데이터 경영 4.0』(2017) 출간으로 실무·학문의 가교를 놓았으며,
+          경희대 MIS 전공 박사(2022) 학위로 데이터 기반 경영의 이론적 토대를 완성했습니다.
+        </p>
+        <ul class="tl-bullets">
+          <li>연세대학교 경영학 석사 (2012.08)</li>
+          <li>『빅데이터 경영 4.0』 라온북 출간 (2017.03)</li>
+          <li>경희대학교 경영학 박사, MIS 전공 (2022.08)</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2020.07 – 현재</p>
+        <span class="tl-phase">AI · 데이터 전환</span>
+        <h3 class="tl-title">휴먼데이터랩 CEO — 기업 데이터 인프라·성과관리 컨설팅</h3>
+        <p class="tl-desc">
+          빅데이터·AI를 활용한 경영혁신 전문 기관 휴먼데이터랩을 창업해,
+          기업의 디지털 전환과 데이터 기반 의사결정 시스템 구축을 지원합니다.
+          바이브코딩 방식으로 HR 대시보드·자동화 툴을 직접 제작하고 가르칩니다.
+        </p>
+        <ul class="tl-bullets">
+          <li>데이터바우처 지원사업 8개사 시행</li>
+          <li>AI마스터 데이터인프라 구축사업</li>
+          <li>오스템임플란트 성과관리시스템 구축</li>
+          <li>인사관리협회·대학·기업체 등 50여 회 강의</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ── -->
+<section id="skills">
+  <div class="container">
+    <p class="eyebrow">Expertise</p>
+    <h2 class="section-title">핵심 역량</h2>
+
+    <div class="skill-grid">
+      <div class="skill-card">
+        <p class="skill-card-title">People Analytics</p>
+        <p class="skill-card-desc">인사 데이터를 조직 의사결정 근거로 전환하는 분석 체계 설계</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">보상 · 평가 체계</p>
+        <p class="skill-card-desc">성과 연동 보상 구조 설계 및 마일리지형 평가 제도 타당성 검증</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">바이브코딩</p>
+        <p class="skill-card-desc">AI 도구로 HR 자동화 툴·대시보드를 직접 제작하고 교육</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">성과관리 시스템 구축</p>
+        <p class="skill-card-desc">Oracle 기반 전사 성과관리 시스템 기획·구축·운영 경험</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">HR 기획 · 컨설팅</p>
+        <p class="skill-card-desc">조직 구조 설계, 인력 운영 체계, 데이터 인프라 구축 자문</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">기업 교육 · 강의</p>
+        <p class="skill-card-desc">HR 데이터 분석 실습, 빅데이터 경영, AI 도구 활용 강의</p>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">People Analytics</span>
+      <span class="tag">보상 체계 설계</span>
+      <span class="tag">HR 데이터 분석</span>
+      <span class="tag">바이브코딩</span>
+      <span class="tag">성과관리 시스템</span>
+      <span class="tag">Oracle</span>
+      <span class="tag">R · SPSS/AMOS</span>
+      <span class="tag">빅데이터 경영</span>
+      <span class="tag">AI 도구 활용</span>
+      <span class="tag">디지털 전환</span>
+      <span class="tag">ERP 구축</span>
+      <span class="tag">조직 설계</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Education & Certifications ── -->
+<section id="education">
+  <div class="container">
+    <p class="eyebrow">Education &amp; Credentials</p>
+    <h2 class="section-title">학력 및 자격</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-badge">박사</span>
+        <div>
+          <p class="edu-school">경희대학교</p>
+          <p class="edu-major">경영학과 · MIS 전공 (2022.08)</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge">석사</span>
+        <div>
+          <p class="edu-school">연세대학교</p>
+          <p class="edu-major">경영학 (2012.08)</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge">학사</span>
+        <div>
+          <p class="edu-school">연세대학교</p>
+          <p class="edu-major">응용통계학과 (1990.02)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-list">
+      <span class="cert-item">빅데이터분석기사</span>
+      <span class="cert-item">경영지도사</span>
+      <span class="cert-item">SHRM Senior PHR</span>
+      <span class="cert-item">직업상담사 2급</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Publications ── -->
+<section id="publications">
+  <div class="container">
+    <p class="eyebrow">Publications &amp; Recognition</p>
+    <h2 class="section-title">저서 · 수상</h2>
+
+    <div class="pub-list">
+      <div class="pub-item">
+        <span class="pub-badge">저서</span>
+        <div>
+          <p class="pub-title">『빅데이터 경영 4.0』</p>
+          <p class="pub-meta">
+            라온북, 2017.03 · 빅데이터·AI를 경영 의사결정에 연결하는 프레임워크를
+            HR 실무 관점에서 정리한 저서. 조직이 데이터를 어떻게 전략적 자산으로 활용할 수
+            있는지를 현장 사례와 함께 제시한다.
+          </p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-badge paper">논문</span>
+        <div>
+          <p class="pub-title">경영학 박사 학위 논문 및 학술 연구</p>
+          <p class="pub-meta">
+            경희대학교 MIS 전공 박사 과정에서 수행한 HR 데이터 분석 및
+            경영정보시스템 관련 연구. 데이터 기반 인사 의사결정의 실효성을
+            실증적으로 탐구했다.
+          </p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-badge" style="background:#7b5ea7;">수상</span>
+        <div>
+          <p class="pub-title">한국서비스품질우수기업 5연속 인증</p>
+          <p class="pub-meta">
+            휴먼데이터랩이 5년 연속으로 한국서비스품질우수기업 인증을 획득.
+            컨설팅·교육 서비스의 일관된 품질 기준을 대외적으로 인정받았다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h2 class="section-title">강의 · 컨설팅 문의</h2>
+    <p class="contact-lead">
+      HR 데이터 분석, 인사제도 컨설팅, 바이브코딩 강의 제안에 대한
+      문의를 환영합니다.
+    </p>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <span>Email</span>bgbang03@gmail.com
+      </div>
+      <div class="contact-info-item">
+        <span>Tel</span>010-5917-8823
+      </div>
+    </div>
+    <div class="contact-btns">
+      <a href="mailto:bgbang03@gmail.com" class="btn btn-primary">
+        ✉&nbsp; 이메일로 문의하기
+      </a>
+      <a href="tel:010-5917-8823" class="btn btn-ghost">
+        ☎&nbsp; 전화 연결
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 방병권 · 휴먼데이터랩. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
